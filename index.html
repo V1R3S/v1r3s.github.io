@@ -191,35 +191,65 @@
   .px .pd { fill: var(--px-deep); }
   .px .pw { fill: var(--px-white); }
 
-  /* a card with two actions: open the profile, or copy the username */
-  .link.split { padding: 0; gap: 0; }
-  .link.split:focus-within {
-    transform: translateY(-2px);
-    border-color: var(--sakura);
-    background: rgba(58, 44, 84, .78);
-    box-shadow: 0 0 0 3px rgba(240, 107, 182, .16), 0 12px 24px -14px rgba(240, 107, 182, .55);
-  }
-  .split-main {
-    flex: 1; min-width: 0;
-    display: flex; align-items: center; gap: 14px;
-    padding: 12px 0 12px 12px;
-    color: inherit; text-decoration: none; outline: none;
-  }
-  .copy {
-    flex: none; margin: 0 14px 0 10px;
-    font: 600 12px/1 "Inter", system-ui, sans-serif; letter-spacing: .08em; text-transform: lowercase;
-    color: var(--blush);
-    background: rgba(240, 107, 182, .14);
-    border: 1px solid var(--line); border-radius: 10px;
-    padding: 9px 12px; min-height: 34px; cursor: pointer;
-    transition: border-color .15s ease, background .15s ease;
-  }
-  .copy:hover, .copy:focus-visible { border-color: var(--sakura); background: rgba(240, 107, 182, .24); outline: none; }
   .txt { flex: 1; min-width: 0; }
   .txt b { display: block; font-size: 16px; font-weight: 600; letter-spacing: .01em; }
   .txt small { display: block; font-size: 13px; color: var(--lavender); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .arrow { color: var(--lavender); font-size: 22px; line-height: 1; transition: transform .15s ease, color .15s ease; }
   .link:hover .arrow, .link:focus-visible .arrow { color: var(--sakura); transform: translateX(3px); }
+
+  /* projects */
+  .projects { display: grid; gap: 12px; }
+  .project {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(42, 34, 64, .62);
+    border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .project:hover, .project:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--sakura);
+    box-shadow: 0 0 0 3px rgba(240, 107, 182, .16), 0 12px 24px -14px rgba(240, 107, 182, .55);
+    outline: none;
+  }
+  .cover {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    background: linear-gradient(135deg, var(--plum), var(--navy));
+    display: grid; place-items: center;
+  }
+  .cover span {  /* shown only if the cover image is missing */
+    font-family: "Pixelify Sans", sans-serif; font-weight: 700; font-size: 26px;
+    color: var(--sakura); text-shadow: 3px 3px 0 var(--indigo); text-align: center; padding: 0 16px;
+  }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .project-body { padding: 14px 16px 16px; }
+  .project-body h3 { font-size: 17px; font-weight: 600; color: var(--blush); display: flex; justify-content: space-between; gap: 10px; }
+  .project-body h3 .arrow { flex: none; }
+  .project:hover .arrow, .project:focus-visible .arrow { color: var(--sakura); transform: translateX(3px); }
+  .project-body p { font-size: 13.5px; line-height: 1.55; color: var(--silver); margin-top: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-size: 11.5px; font-weight: 600; letter-spacing: .02em;
+    color: var(--lavender); background: rgba(14, 16, 35, .55);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
+  }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
+  .tag.award { color: var(--indigo); background: var(--petal); border-color: var(--petal); }
+
+  /* academics */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat {
+    background: rgba(42, 34, 64, .62);
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 14px; text-align: center;
+  }
+  .stat b {
+    display: block;
+    font-family: "Pixelify Sans", sans-serif; font-weight: 700;
+    font-size: 38px; line-height: 1; color: var(--sakura);
+    text-shadow: 3px 3px 0 var(--plum);
+  }
+  .stat b small { font-size: 18px; color: var(--lavender); text-shadow: none; }
+  .stat span { display: block; margin-top: 8px; font-size: 13px; color: var(--silver); }
 
   footer {
     text-align: center; margin-top: 26px;
@@ -247,7 +277,14 @@
     <div class="avatar"><span>v</span><img src="avatar.png" alt="v1r3s" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='avatar.jpg'}else{this.remove()}"></div>
 
     <h1>V1R3S</h1>
-    <p class="bio">Software engineering student learning machine learning in public. Tutorials, projects, and the whole journey on YouTube.</p>
+    <p class="bio">Learning machine learning in public and sharing the whole journey, one tutorial at a time.</p>
+    <div class="chips">
+      <span class="tag">💻 SWE Student</span>
+      <span class="tag">🎬 Video Editor</span>
+      <span class="tag">📚 Tutoring Content Creator</span>
+      <span class="tag">🤖 Learning ML</span>
+      <span class="tag">🇩🇪 Learning German</span>
+    </div>
 
     <div id="latest" hidden>
       <h2 class="section-label">latest video</h2>
@@ -261,42 +298,87 @@
       <!-- Replace each href with your real link -->
       <a class="link" href="https://www.youtube.com/@iV1R3S" target="_blank" rel="noopener">
         <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pp" d="M1 3h17v1h-17zM0 4h19v1h-19zM0 5h19v1h-19zM0 6h19v1h-19zM0 7h7v1h-7zM9 7h10v1h-10zM0 8h7v1h-7zM11 8h8v1h-8zM0 9h7v1h-7zM13 9h6v1h-6zM0 10h7v1h-7zM13 10h6v1h-6zM0 11h7v1h-7zM11 11h8v1h-8zM0 12h7v1h-7zM9 12h10v1h-10zM0 13h19v1h-19zM0 14h19v1h-19zM0 15h19v1h-19zM1 16h17v1h-17z"/><path class="pw" d="M7 7h2v1h-2zM7 8h4v1h-4zM7 9h6v1h-6zM7 10h6v1h-6zM7 11h4v1h-4zM7 12h2v1h-2z"/></svg></span>
-        <span class="txt"><b>YouTube</b></span>
+        <span class="txt"><b>YouTube</b><small>@iV1R3S</small></span>
         <span class="arrow">›</span>
       </a>
       <a class="link" href="https://www.tiktok.com/@iiv1r3s" target="_blank" rel="noopener">
         <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pp" d="M10 0h3v1h-3zM10 1h1v1h-1zM13 1h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM10 3h1v1h-1zM14 3h1v1h-1zM10 4h1v1h-1zM15 4h2v1h-2zM10 5h1v1h-1zM10 6h1v1h-1zM5 7h3v1h-3zM10 7h1v1h-1zM3 8h2v1h-2zM10 8h1v1h-1zM2 9h2v1h-2zM10 9h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1zM1 11h1v1h-1zM10 11h1v1h-1zM1 12h1v1h-1zM10 12h1v1h-1zM1 13h1v1h-1zM10 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM2 16h1v1h-1zM6 16h3v1h-3zM2 17h1v1h-1zM3 18h2v1h-2z"/><path class="pw" d="M11 1h2v1h-2zM11 2h2v1h-2zM11 3h3v1h-3zM11 4h4v1h-4zM11 5h6v1h-6zM11 6h2v1h-2zM14 6h3v1h-3zM11 7h2v1h-2zM5 8h3v1h-3zM11 8h2v1h-2zM4 9h4v1h-4zM11 9h2v1h-2zM3 10h3v1h-3zM11 10h2v1h-2zM2 11h3v1h-3zM11 11h2v1h-2zM2 12h2v1h-2zM11 12h2v1h-2zM2 13h2v1h-2zM11 13h2v1h-2zM2 14h2v1h-2zM11 14h2v1h-2zM2 15h3v1h-3zM10 15h3v1h-3zM3 16h3v1h-3zM9 16h3v1h-3zM3 17h9v1h-9zM5 18h5v1h-5z"/><path class="pm" d="M17 5h1v1h-1zM13 6h1v1h-1zM17 6h1v1h-1zM13 7h1v1h-1zM15 7h3v1h-3zM8 8h1v1h-1zM13 8h1v1h-1zM8 9h1v1h-1zM13 9h1v1h-1zM6 10h3v1h-3zM13 10h1v1h-1zM5 11h2v1h-2zM13 11h1v1h-1zM4 12h2v1h-2zM13 12h1v1h-1zM4 13h1v1h-1zM13 13h1v1h-1zM13 14h1v1h-1zM13 15h1v1h-1zM12 16h2v1h-2zM12 17h1v1h-1zM10 18h2v1h-2zM5 19h6v1h-6z"/></svg></span>
-        <span class="txt"><b>TikTok</b></span>
+        <span class="txt"><b>TikTok</b><small>@iiv1r3s</small></span>
         <span class="arrow">›</span>
       </a>
       <a class="link" href="https://www.instagram.com/iv1r3s/" target="_blank" rel="noopener">
         <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pd" d="M3 0h13v1h-13zM1 1h17v1h-17zM1 2h2v1h-2zM16 2h2v1h-2zM0 3h2v1h-2zM17 3h2v1h-2zM0 4h2v1h-2zM13 4h3v1h-3zM17 4h2v1h-2zM0 5h2v1h-2zM13 5h3v1h-3zM17 5h2v1h-2z"/><path class="pm" d="M0 6h2v1h-2zM7 6h5v1h-5zM17 6h2v1h-2zM0 7h2v1h-2zM6 7h2v1h-2zM11 7h2v1h-2zM17 7h2v1h-2zM0 8h2v1h-2zM5 8h2v1h-2zM12 8h2v1h-2zM17 8h2v1h-2zM0 9h2v1h-2zM5 9h2v1h-2zM12 9h2v1h-2zM17 9h2v1h-2zM0 10h2v1h-2zM5 10h2v1h-2zM12 10h2v1h-2zM17 10h2v1h-2zM0 11h2v1h-2zM5 11h2v1h-2zM12 11h2v1h-2zM17 11h2v1h-2zM0 12h2v1h-2zM6 12h2v1h-2zM11 12h2v1h-2zM17 12h2v1h-2z"/><path class="pp" d="M0 13h2v1h-2zM7 13h5v1h-5zM17 13h2v1h-2zM0 14h2v1h-2zM17 14h2v1h-2zM0 15h2v1h-2zM17 15h2v1h-2zM0 16h2v1h-2zM17 16h2v1h-2zM1 17h2v1h-2zM16 17h2v1h-2zM1 18h17v1h-17zM3 19h13v1h-13z"/></svg></span>
-        <span class="txt"><b>Instagram</b></span>
+        <span class="txt"><b>Instagram</b><small>@iv1r3s</small></span>
         <span class="arrow">›</span>
       </a>
       <a class="link" href="https://x.com/iiv1r3s" target="_blank" rel="noopener">
         <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pp" d="M1 1h5v1h-5zM17 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM16 2h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM15 3h1v1h-1zM3 4h1v1h-1zM7 4h1v1h-1zM14 4h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM5 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM8 10h1v1h-1zM12 10h1v1h-1zM8 11h2v1h-2zM13 11h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM13 12h1v1h-1zM6 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM5 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM4 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM3 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM2 17h1v1h-1zM13 17h5v1h-5z"/></svg></span>
-        <span class="txt"><b>X</b></span>
+        <span class="txt"><b>X</b><small>@iiv1r3s</small></span>
         <span class="arrow">›</span>
       </a>
       <a class="link" href="https://www.twitch.tv/iv1r3s" target="_blank" rel="noopener">
         <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pd" d="M4 1h14v1h-14z"/><path class="pm" d="M4 2h14v1h-14zM3 3h2v1h-2zM17 3h1v1h-1zM2 4h3v1h-3zM17 4h1v1h-1zM2 5h3v1h-3zM8 5h2v1h-2zM12 5h2v1h-2zM17 5h1v1h-1zM2 6h3v1h-3zM8 6h2v1h-2zM12 6h2v1h-2zM17 6h1v1h-1zM2 7h3v1h-3zM8 7h2v1h-2zM12 7h2v1h-2zM17 7h1v1h-1zM2 8h3v1h-3zM8 8h2v1h-2zM12 8h2v1h-2zM17 8h1v1h-1zM2 9h3v1h-3zM8 9h2v1h-2zM12 9h2v1h-2zM17 9h1v1h-1zM2 10h3v1h-3zM17 10h1v1h-1zM2 11h3v1h-3zM16 11h2v1h-2zM2 12h3v1h-3zM15 12h2v1h-2zM2 13h6v1h-6zM10 13h6v1h-6zM2 14h6v1h-6zM9 14h6v1h-6zM2 15h12v1h-12zM6 16h4v1h-4zM6 17h3v1h-3z"/><path class="pw" d="M5 3h12v1h-12zM5 4h12v1h-12zM5 5h3v1h-3zM10 5h2v1h-2zM14 5h3v1h-3zM5 6h3v1h-3zM10 6h2v1h-2zM14 6h3v1h-3zM5 7h3v1h-3zM10 7h2v1h-2zM14 7h3v1h-3zM5 8h3v1h-3zM10 8h2v1h-2zM14 8h3v1h-3zM5 9h3v1h-3zM10 9h2v1h-2zM14 9h3v1h-3zM5 10h12v1h-12zM5 11h11v1h-11zM5 12h10v1h-10zM8 13h2v1h-2zM8 14h1v1h-1z"/></svg></span>
-        <span class="txt"><b>Twitch</b></span>
+        <span class="txt"><b>Twitch</b><small>iv1r3s</small></span>
         <span class="arrow">›</span>
       </a>
-      <div class="link split">
-        <a class="split-main" href="https://discord.com/users/583992162761572365" target="_blank" rel="noopener">
-          <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pp" d="M4 2h2v1h-2zM14 2h2v1h-2zM3 3h2v1h-2zM7 3h6v1h-6zM15 3h2v1h-2zM2 4h2v1h-2zM5 4h10v1h-10zM16 4h2v1h-2zM1 5h18v1h-18zM1 6h18v1h-18zM1 7h18v1h-18zM1 8h5v1h-5zM8 8h4v1h-4zM14 8h5v1h-5zM0 9h5v1h-5zM9 9h2v1h-2zM15 9h5v1h-5zM0 10h5v1h-5zM9 10h2v1h-2zM15 10h5v1h-5zM0 11h6v1h-6zM8 11h4v1h-4zM14 11h6v1h-6zM0 12h20v1h-20zM0 13h3v1h-3zM4 13h12v1h-12zM17 13h3v1h-3zM0 14h4v1h-4zM5 14h10v1h-10zM16 14h4v1h-4zM1 15h5v1h-5zM14 15h5v1h-5zM2 16h3v1h-3zM15 16h3v1h-3z"/></svg></span>
-          <span class="txt"><b>Discord</b><small>v1r3s</small></span>
-        </a>
-        <button class="copy" type="button" data-copy="v1r3s" aria-label="Copy Discord username v1r3s">copy</button>
-      </div>
+      <a class="link" href="https://discord.com/users/583992162761572365" target="_blank" rel="noopener">
+        <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pp" d="M4 2h2v1h-2zM14 2h2v1h-2zM3 3h2v1h-2zM7 3h6v1h-6zM15 3h2v1h-2zM2 4h2v1h-2zM5 4h10v1h-10zM16 4h2v1h-2zM1 5h18v1h-18zM1 6h18v1h-18zM1 7h18v1h-18zM1 8h5v1h-5zM8 8h4v1h-4zM14 8h5v1h-5zM0 9h5v1h-5zM9 9h2v1h-2zM15 9h5v1h-5zM0 10h5v1h-5zM9 10h2v1h-2zM15 10h5v1h-5zM0 11h6v1h-6zM8 11h4v1h-4zM14 11h6v1h-6zM0 12h20v1h-20zM0 13h3v1h-3zM4 13h12v1h-12zM17 13h3v1h-3zM0 14h4v1h-4zM5 14h10v1h-10zM16 14h4v1h-4zM1 15h5v1h-5zM14 15h5v1h-5zM2 16h3v1h-3zM15 16h3v1h-3z"/></svg></span>
+        <span class="txt"><b>Discord</b><small>v1r3s</small></span>
+        <span class="arrow">›</span>
+      </a>
       <a class="link" href="https://github.com/V1R3S" target="_blank" rel="noopener">
         <span class="ico"><svg class="px" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true"><path class="pp" d="M6 0h8v1h-8zM4 1h12v1h-12zM3 2h14v1h-14zM2 3h3v1h-3zM6 3h8v1h-8zM15 3h3v1h-3zM1 4h4v1h-4zM7 4h6v1h-6zM15 4h4v1h-4zM1 5h3v1h-3zM16 5h3v1h-3zM0 6h4v1h-4zM16 6h4v1h-4zM0 7h3v1h-3zM17 7h3v1h-3zM0 8h3v1h-3zM17 8h3v1h-3zM0 9h3v1h-3zM17 9h3v1h-3zM0 10h3v1h-3zM17 10h3v1h-3zM0 11h4v1h-4zM16 11h4v1h-4zM0 12h4v1h-4zM16 12h4v1h-4zM1 13h4v1h-4zM15 13h4v1h-4zM1 14h7v1h-7zM12 14h7v1h-7zM2 15h2v1h-2zM5 15h3v1h-3zM12 15h6v1h-6zM2 16h3v1h-3zM6 16h2v1h-2zM12 16h6v1h-6zM3 17h3v1h-3zM12 17h5v1h-5zM5 18h2v1h-2zM12 18h4v1h-4zM6 19h1v1h-1zM12 19h2v1h-2z"/></svg></span>
-        <span class="txt"><b>GitHub</b></span>
+        <span class="txt"><b>GitHub</b><small>V1R3S</small></span>
         <span class="arrow">›</span>
       </a>
     </nav>
+
+    <h2 class="section-label">projects</h2>
+    <div class="projects">
+      <!-- Cover images: put them in the repo next to index.html (16:9, e.g. 1280x720).
+           If an image is missing, the game's name shows instead. -->
+      <a class="project" href="https://khaled-alkhawaldeh.itch.io/thelostartifact" target="_blank" rel="noopener">
+        <div class="cover"><span>The Lost Artifact</span><img src="lost-artifact.png" data-alt="https://img.itch.zone/aW1nLzI2NTI2MTkyLnBuZw==/original/6Q%2Bbm5.png" alt="" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else{this.remove()}"></div>
+        <div class="project-body">
+          <h3>The Lost Artifact <span class="arrow">›</span></h3>
+          <p>An Arabic-language adventure platformer through heritage-inspired worlds, built with Abdulrahman and Mohammad. Plays in your browser.</p>
+          <div class="tags">
+            <span class="tag award">🏆 1st place · Madar Tolerance Contest</span>
+            <span class="tag">Advanced games category</span>
+            <span class="tag">Godot</span>
+            <span class="tag">Play in browser</span>
+          </div>
+        </div>
+      </a>
+      <a class="project" href="https://khaled-alkhawaldeh.itch.io/the-last-human" target="_blank" rel="noopener">
+        <div class="cover"><span>The Last Human</span><img src="the-last-human.png" alt="" onerror="this.remove()"></div>
+        <div class="project-body">
+          <h3>The Last Human <span class="arrow">›</span></h3>
+          <p>A short story-driven game about being the last human left, designed, built and published on itch.io.</p>
+          <div class="tags">
+            <span class="tag">itch.io</span>
+          </div>
+        </div>
+      </a>
+      <a class="project" href="https://github.com/V1R3S/ScamHisn-AI" target="_blank" rel="noopener">
+        <div class="cover"><span>ScamHisn-AI</span><img src="scamhisn-ai.png" data-alt="https://raw.githubusercontent.com/V1R3S/ScamHisn-AI/main/assets/screenshot-home.png" alt="" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else{this.remove()}"></div>
+        <div class="project-body">
+          <h3>ScamHisn-AI <span class="arrow">›</span></h3>
+          <p>A web app and Chrome extension that checks links, job posts, map listings and screenshots for scams targeting the UAE, with a 0–100% scam score.</p>
+          <div class="tags">
+            <span class="tag award">🏅 7th place · ScamShield Hackathon</span>
+            <span class="tag">AI</span>
+            <span class="tag">Chrome extension</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <h2 class="section-label">academics</h2>
+    <div class="stats">
+      <div class="stat"><b>3.98<small>/4</small></b><span>CGPA</span></div>
+      <div class="stat"><b>3×</b><span>Honors List semesters</span></div>
+    </div>
 
     <footer>made with <span class="heart">♡</span></footer>
   </section>
@@ -318,22 +400,6 @@
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) { showLatest(d.id || LATEST_VIDEO_ID); })
     .catch(function () { showLatest(LATEST_VIDEO_ID); });
-
-  // ▶ COPY BUTTONS (Discord username)
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
-      var done = function () {
-        btn.textContent = 'copied!';
-        setTimeout(function () { btn.textContent = 'copy'; }, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { btn.textContent = text; });
-      } else {
-        btn.textContent = text; // older browsers: show it so it can be selected
-      }
-    });
-  });
 
   (function () {
     var box = document.getElementById('petals');
